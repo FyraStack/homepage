@@ -101,7 +101,7 @@
       github: "june-fish",
       name: "June Fish",
       photo: junePhoto,
-      role: "Principal Software Engineer",
+      role: "Principal Engineer",
       website: "https://june.fish/",
     },
     {
