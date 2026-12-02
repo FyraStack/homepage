@@ -119,20 +119,20 @@
       github: "TheHeroBrine422",
       name: "Caleb Jones",
       photo: calebPhoto,
-      role: "Staff Software Engineer",
+      role: "Staff Engineer",
     },
     {
       github: "korewaChino",
       name: "Cappy Ishihara",
       photo: cappyPhoto,
-      role: "Staff Software Engineer",
+      role: "Staff Engineer",
       website: "https://cappuchino.xyz/",
     },
     {
       github: "halfcyan",
       name: "Cypress Reed",
       photo: willowPhoto,
-      role: "Staff Hardware Engineer",
+      role: "Staff Engineer",
       website: "https://willowidk.dev/",
     },
   ];
