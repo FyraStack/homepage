@@ -98,13 +98,6 @@
       website: "https://addi.lol/",
     },
     {
-      github: "june-fish",
-      name: "June Fish",
-      photo: junePhoto,
-      role: "Principal Engineer",
-      website: "https://june.fish/",
-    },
-    {
       github: "Its-J",
       name: "Jonah",
       photo: jonahPhoto,
@@ -114,6 +107,13 @@
       name: "Bill Schouten",
       photo: billPhoto,
       role: "Business Advisor",
+    },
+    {
+      github: "june-fish",
+      name: "June Fish",
+      photo: junePhoto,
+      role: "Staff Engineer",
+      website: "https://june.fish/",
     },
     {
       github: "TheHeroBrine422",
