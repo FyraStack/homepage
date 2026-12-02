@@ -7,11 +7,17 @@
   import cappyPhoto from "#lib/assets/about/cappy.jpg";
   import deepComputingWordmark from "#lib/assets/about/deepcomputing.webp";
   import fossWikiMark from "#lib/assets/about/fosswiki.webp";
+  import gentooMark from "#lib/assets/about/gentoo.svg";
+  import introSkipperMark from "#lib/assets/about/intro-skipper.webp";
   import jonahPhoto from "#lib/assets/about/jonah.jpg";
   import junePhoto from "#lib/assets/about/june.jpg";
+  import kazumiMark from "#lib/assets/about/kazumi.webp";
   import lleytonPhoto from "#lib/assets/about/lleyton.jpg";
   import ogcMark from "#lib/assets/about/ogc.svg";
   import owenPhoto from "#lib/assets/about/owen.jpg";
+  import paperlessMark from "#lib/assets/about/paperless.svg";
+  import valeMark from "#lib/assets/about/vale.svg";
+  import waybackMark from "#lib/assets/about/wayback.webp";
   import willowPhoto from "#lib/assets/about/willow.jpg";
   import aboutHeroDither from "#lib/assets/about-hero-dither.webp";
   import ClosingCta from "#lib/components/landing/closing-cta.svelte";
@@ -160,6 +166,51 @@
 
 {#snippet networkValue()}
   <TextLink href="https://fyra.network">AS402292</TextLink>
+{/snippet}
+
+{#snippet wideSponsor(
+  href: string,
+  logo: string,
+  name: string
+)}
+  <li
+    class="col-span-2 flex h-37 flex-col items-center justify-center gap-3.5 bg-background pb-1"
+  >
+    <a
+      class="flex h-13 items-center gap-3.5 transition-opacity hover:opacity-80"
+      {href}
+      rel="noopener"
+      target="_blank"
+    >
+      <img alt="" class="size-10 object-contain sm:size-13" src={logo}>
+      <span class="text-lg font-semibold tracking-[-0.018em] sm:text-2xl"
+        >{name}</span
+      >
+    </a>
+    <span class="text-[13px] text-muted-foreground">Sponsored servers</span>
+  </li>
+{/snippet}
+
+{#snippet sponsor(
+  href: string,
+  logo: string,
+  name: string,
+  logoClass = "size-10"
+)}
+  <li
+    class="flex h-37 flex-col items-center justify-center gap-3 bg-background pb-1"
+  >
+    <a
+      class="flex h-10 items-center gap-2.5 transition-opacity hover:opacity-80"
+      {href}
+      rel="noopener"
+      target="_blank"
+    >
+      <img alt="" class="{logoClass} object-contain" src={logo}>
+      <span class="text-base font-semibold tracking-[-0.011em]">{name}</span>
+    </a>
+    <span class="text-xs text-muted-foreground">Sponsored servers</span>
+  </li>
 {/snippet}
 
 <main>
@@ -327,7 +378,7 @@
       </div>
       <div class="@container min-w-0 flex-1">
         <ul
-          class="grid grid-cols-2 gap-px border border-border bg-border @2xl:grid-cols-4 @2xl:grid-rows-2"
+          class="grid grid-cols-2 gap-px border border-border bg-border @2xl:grid-cols-4"
         >
           <li
             class="col-span-2 flex h-56 flex-col items-center justify-center gap-5 bg-background px-6 pb-1 @2xl:row-span-2 @2xl:h-auto"
@@ -346,61 +397,41 @@
             </a>
             <span class="text-sm text-muted-foreground">Partner</span>
           </li>
-          <li
-            class="col-span-2 flex h-37 flex-col items-center justify-center gap-3.5 bg-background pb-1"
-          >
-            <a
-              class="flex h-13 items-center gap-3.5 transition-opacity hover:opacity-80"
-              href="https://opengamingcollective.org"
-              rel="noopener"
-              target="_blank"
-            >
-              <img
-                alt=""
-                class="size-10 object-contain sm:size-13"
-                src={ogcMark}
-              >
-              <span
-                class="text-lg font-semibold tracking-[-0.018em] sm:text-2xl"
-                >Open Gaming Collective</span
-              >
-            </a>
-            <span class="text-[13px] text-muted-foreground"
-              >Sponsored servers</span
-            >
-          </li>
-          <li
-            class="flex h-37 flex-col items-center justify-center gap-3 bg-background pb-1"
-          >
-            <a
-              class="flex h-10 items-center gap-2.5 transition-opacity hover:opacity-80"
-              href="https://acm.umn.edu"
-              rel="noopener"
-              target="_blank"
-            >
-              <img alt="" class="size-10 object-contain" src={acmUmnMark}>
-              <span class="text-base font-semibold tracking-[-0.011em]"
-                >ACM UMN</span
-              >
-            </a>
-            <span class="text-xs text-muted-foreground">Sponsored servers</span>
-          </li>
-          <li
-            class="flex h-37 flex-col items-center justify-center gap-3 bg-background pb-1"
-          >
-            <a
-              class="flex h-10 items-center gap-2.5 transition-opacity hover:opacity-80"
-              href="https://foss.wiki"
-              rel="noopener"
-              target="_blank"
-            >
-              <img alt="" class="size-8 object-contain" src={fossWikiMark}>
-              <span class="text-base font-semibold tracking-[-0.011em]"
-                >FOSS Wiki</span
-              >
-            </a>
-            <span class="text-xs text-muted-foreground">Sponsored servers</span>
-          </li>
+          {@render wideSponsor(
+            "https://opengamingcollective.org",
+            ogcMark,
+            "Open Gaming Collective"
+          )}
+          {@render sponsor("https://acm.umn.edu", acmUmnMark, "ACM UMN")}
+          {@render sponsor(
+            "https://foss.wiki",
+            fossWikiMark,
+            "FOSS Wiki",
+            "size-8"
+          )}
+          {@render wideSponsor(
+            "https://gentoo.org",
+            gentooMark,
+            "Gentoo Linux"
+          )}
+          {@render wideSponsor(
+            "https://demo.paperless-ngx.com",
+            paperlessMark,
+            "Paperless-ngx"
+          )}
+          {@render sponsor(
+            "https://github.com/intro-skipper/intro-skipper",
+            introSkipperMark,
+            "Intro Skipper",
+            "size-9"
+          )}
+          {@render sponsor("https://kazumi.app", kazumiMark, "Kazumi")}
+          {@render sponsor("https://vale.sh", valeMark, "Vale", "size-8")}
+          {@render sponsor(
+            "https://docs.wabarc.eu.org",
+            waybackMark,
+            "Wayback"
+          )}
         </ul>
       </div>
     </div>
