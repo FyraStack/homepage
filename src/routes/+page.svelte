@@ -57,6 +57,7 @@
     "Git forge",
     "Discord bot",
     "Mastodon",
+    "Nix",
   ];
 
   const whyFeatures = [
