@@ -6,6 +6,7 @@
   import StackMark from "#lib/components/landing/stack-mark.svelte";
   import { Badge } from "#lib/components/ui/badge/index.js";
   import { Button } from "#lib/components/ui/button/index.js";
+  import { Separator } from "#lib/components/ui/separator/index.js";
   import {
     absoluteUrl,
     dashboardUrl,
@@ -17,7 +18,9 @@
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import ArrowRight from "~icons/nucleo/arrow-right";
+  import Discord from "~icons/nucleo/discord";
   import Menu from "~icons/nucleo/menu";
+  import Twitter from "~icons/nucleo/twitter";
   import X from "~icons/nucleo/xmark";
 
   let { children } = $props();
@@ -177,6 +180,27 @@
       </nav>
     </div>
     <div class="flex items-center gap-2">
+      <div class="flex items-center">
+        <Button
+          aria-label="Twitter"
+          class="text-muted-foreground"
+          href={socialLinks.x}
+          size="icon"
+          variant="ghost"
+        >
+          <Twitter />
+        </Button>
+        <Button
+          aria-label="Discord"
+          class="text-muted-foreground"
+          href={socialLinks.discord}
+          size="icon"
+          variant="ghost"
+        >
+          <Discord />
+        </Button>
+      </div>
+      <Separator class="mr-2" orientation="vertical" />
       <Button
         class="h-8 gap-2 pl-3 text-[13px] has-data-[icon=inline-end]:pr-2"
         href={dashboardUrl}
