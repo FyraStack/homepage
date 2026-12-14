@@ -157,6 +157,29 @@
   >
 </svelte:head>
 
+{#snippet socialButtons()}
+  <Button
+    aria-label="Twitter"
+    class="text-muted-foreground max-sm:size-12"
+    href={socialLinks.x}
+    onclick={closeMobileNav}
+    size="icon"
+    variant="ghost"
+  >
+    <Twitter class="size-5 sm:size-4" />
+  </Button>
+  <Button
+    aria-label="Discord"
+    class="text-muted-foreground max-sm:size-12"
+    href={socialLinks.discord}
+    onclick={closeMobileNav}
+    size="icon"
+    variant="ghost"
+  >
+    <Discord class="size-5 sm:size-4" />
+  </Button>
+{/snippet}
+
 <!-- Header: sticky nav shared by every page -->
 <header
   class="sticky top-0 z-50 [view-transition-name:site-header] border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
@@ -180,27 +203,10 @@
       </nav>
     </div>
     <div class="flex items-center gap-2">
-      <div class="flex items-center">
-        <Button
-          aria-label="Twitter"
-          class="text-muted-foreground"
-          href={socialLinks.x}
-          size="icon"
-          variant="ghost"
-        >
-          <Twitter />
-        </Button>
-        <Button
-          aria-label="Discord"
-          class="text-muted-foreground"
-          href={socialLinks.discord}
-          size="icon"
-          variant="ghost"
-        >
-          <Discord />
-        </Button>
+      <div class="hidden items-center sm:flex">
+        {@render socialButtons()}
       </div>
-      <Separator class="mr-2" orientation="vertical" />
+      <Separator class="mr-2 hidden sm:block" orientation="vertical" />
       <Button
         class="h-8 gap-2 pl-3 text-[13px] has-data-[icon=inline-end]:pr-2"
         href={dashboardUrl}
@@ -249,6 +255,11 @@
           >{link.label}</a
         >
       {/each}
+      <div class="mt-2 border-t border-border pt-2">
+        <div class="-ml-3.5 flex">
+          {@render socialButtons()}
+        </div>
+      </div>
     </div>
   </nav>
 </header>
