@@ -4,7 +4,6 @@
   import addisonPhoto from "#lib/assets/about/addison.jpg";
   import billPhoto from "#lib/assets/about/bill.jpg";
   import calebPhoto from "#lib/assets/about/caleb.jpg";
-  import cappyPhoto from "#lib/assets/about/cappy.jpg";
   import deepComputingWordmark from "#lib/assets/about/deepcomputing.webp";
   import fossWikiMark from "#lib/assets/about/fosswiki.webp";
   import gentooMark from "#lib/assets/about/gentoo.svg";
@@ -120,13 +119,6 @@
       name: "Caleb Jones",
       photo: calebPhoto,
       role: "Staff Engineer",
-    },
-    {
-      github: "korewaChino",
-      name: "Cappy Ishihara",
-      photo: cappyPhoto,
-      role: "Staff Engineer",
-      website: "https://cappuchino.xyz/",
     },
     {
       github: "halfcyan",
