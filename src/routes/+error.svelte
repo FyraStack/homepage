@@ -5,11 +5,18 @@
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import ArrowRight from "~icons/nucleo/arrow-right";
+  import { trackNotFound } from "../lib/plausible";
 
   const isNotFound = $derived(page.status === 404);
   const title = $derived(
     isNotFound ? "Page not found" : "Something went wrong"
   );
+
+  $effect(() => {
+    if (isNotFound) {
+      trackNotFound(page.url.href);
+    }
+  });
 </script>
 
 <svelte:head>
