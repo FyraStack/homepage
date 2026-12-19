@@ -22,6 +22,7 @@
   import Menu from "~icons/nucleo/menu";
   import Twitter from "~icons/nucleo/twitter";
   import X from "~icons/nucleo/xmark";
+  import { initPlausible } from "../lib/plausible";
 
   let { children } = $props();
 
@@ -95,6 +96,8 @@
 
   onMount(() => {
     document.documentElement.dataset.smoothScroll = "";
+
+    initPlausible();
   });
 </script>
 
@@ -123,24 +126,6 @@
   <meta content={ogImageAlt} name="twitter:image:alt">
   <meta content="@fyrastack" name="twitter:site">
 
-  <script
-    async
-    src="https://plausible.fyralabs.com/js/pa-NskcgvpEiDLVGaxFEpNHl.js"
-  ></script>
-  <script>
-    window.plausible =
-      window.plausible ||
-      ((...args) => {
-        plausible.q = plausible.q || [];
-        plausible.q.push(args);
-      });
-    plausible.init =
-      plausible.init ||
-      ((i) => {
-        plausible.o = i || {};
-      });
-    plausible.init();
-  </script>
   <link
     as="font"
     crossorigin="anonymous"
