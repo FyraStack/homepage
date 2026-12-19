@@ -45,6 +45,7 @@
   import Location from "~icons/nucleo/location";
   import ReceiptText from "~icons/nucleo/receipt";
   import Server from "~icons/nucleo/server";
+  import { colocationSpecs } from "../lib/components/landing/plans";
 
   const heroWords = [
     "stack",
@@ -656,7 +657,7 @@
                   >{tier.units}U</span
                 >
                 <span class="text-sm text-muted-foreground">
-                  {tier.watts}W · 1 Gbps
+                  {colocationSpecs(tier)}
                 </span>
               </div>
               <span class="text-[15px] font-semibold tabular-nums"
