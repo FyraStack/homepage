@@ -67,7 +67,13 @@ export const competitors: Competitor[] = [
   },
 ];
 
-export const colocationTiers = [
+export interface ColocationTier {
+  price: number;
+  units: number;
+  watts: number;
+}
+
+export const colocationTiers: ColocationTier[] = [
   { price: 70, units: 1, watts: 200 },
   { price: 140, units: 2, watts: 300 },
   { price: 210, units: 3, watts: 400 },
@@ -78,3 +84,6 @@ export const colocationTiers = [
 
 export const planSpecs = (plan: Plan) =>
   `${plan.vcpu} vCPU · ${plan.memoryGb} GB RAM · ${plan.storageGb} GB SAS3 SSD`;
+
+export const colocationSpecs = (tier: ColocationTier) =>
+  `${tier.watts}W · 1 Gbps`;

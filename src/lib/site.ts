@@ -7,6 +7,7 @@ export const socialLinks = {
   discord: "https://discord.gg/YwzKxUBu4U",
   fediverse: "https://fedi.fyralabs.com/@stack",
   github: "https://github.com/FyraStack",
+  peeringdb: "https://www.peeringdb.com/net/42060",
   x: "https://x.com/fyrastack",
 };
 

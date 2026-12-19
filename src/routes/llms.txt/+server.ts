@@ -53,6 +53,7 @@ const llmsText = [
   "- [Support](mailto:support@fyrastack.com)",
   `- [GitHub](${socialLinks.github})`,
   `- [Discord](${socialLinks.discord})`,
+  `- [PeeringDB](${socialLinks.peeringdb})`,
   "",
   "## Docs",
   ...docsLines,
